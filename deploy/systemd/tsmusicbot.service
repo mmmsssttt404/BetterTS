@@ -1,0 +1,15 @@
+[Unit]
+Description=BetterTS Music Bot
+After=network.target
+
+[Service]
+Type=simple
+User=betterts
+ExecStart=/usr/bin/node /opt/betterts/musicbot/dist/index.js
+WorkingDirectory=/opt/betterts/musicbot
+EnvironmentFile=-/etc/betterts/musicbot.env
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

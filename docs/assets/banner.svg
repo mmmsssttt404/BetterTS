@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="BetterTS Banner">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0d14"/>
+      <stop offset="55%" stop-color="#141422"/>
+      <stop offset="100%" stop-color="#0f0e19"/>
+    </linearGradient>
+    <radialGradient id="glowRed" cx="18%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#ed3049" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ed3049" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="84%" cy="76%" r="55%">
+      <stop offset="0%" stop-color="#705cec" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#705cec" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d5a"/>
+      <stop offset="100%" stop-color="#c91d2b"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ed3049" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#a855f7" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#ed3049" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#705cec" stop-opacity="0.24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="28" fill="url(#glowRed)"/>
+  <rect width="1200" height="360" rx="28" fill="url(#glowIndigo)"/>
+  <rect x="1" y="1" width="1198" height="358" rx="27" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+
+  <!-- Subtle grid dots -->
+  <g fill="#ffffff" fill-opacity="0.04">
+    <circle cx="960" cy="70" r="2"/><circle cx="1000" cy="70" r="2"/><circle cx="1040" cy="70" r="2"/><circle cx="1080" cy="70" r="2"/><circle cx="1120" cy="70" r="2"/>
+    <circle cx="960" cy="110" r="2"/><circle cx="1000" cy="110" r="2"/><circle cx="1040" cy="110" r="2"/><circle cx="1080" cy="110" r="2"/><circle cx="1120" cy="110" r="2"/>
+    <circle cx="960" cy="150" r="2"/><circle cx="1000" cy="150" r="2"/><circle cx="1040" cy="150" r="2"/><circle cx="1080" cy="150" r="2"/><circle cx="1120" cy="150" r="2"/>
+  </g>
+
+  <!-- Brand emblem -->
+  <g transform="translate(88, 92)">
+    <rect width="92" height="92" rx="24" fill="url(#logoGrad)"/>
+    <circle cx="46" cy="46" r="34" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2"/>
+    <path d="M62 24v35c0 7-5.8 12.6-13 12.6s-13-5.6-13-12.6 5.8-12.6 13-12.6c2.6 0 5 .7 7 2V34.5L36 39v24c0 7-5.8 12.6-13 12.6" fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(6,-4) scale(0.92)"/>
+    <circle cx="30" cy="60" r="7" fill="#ffffff" transform="translate(3,0) scale(0.92)"/>
+    <circle cx="57" cy="54" r="7" fill="#ffffff" transform="translate(3,0) scale(0.92)"/>
+  </g>
+
+  <!-- Title & subtitle -->
+  <text x="206" y="138" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="60" font-weight="800" fill="#ffffff" letter-spacing="-1.5">BetterTS</text>
+  <rect x="466" y="102" width="76" height="28" rx="14" fill="#ed3049" fill-opacity="0.22" stroke="#ed3049" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="504" y="121" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif" font-size="13" font-weight="700" fill="#ff7b8d">v0.1.0</text>
+  <text x="206" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" font-size="22" font-weight="450" fill="#c7cad8">All-in-One Self-Hosted TeamSpeak 3 &amp; 6 Voice Hub</text>
+
+  <!-- Decorative right-side equalizer bars -->
+  <g transform="translate(868, 128)" fill="url(#waveGrad)">
+    <rect x="0"   y="46" width="8" height="36" rx="4"/>
+    <rect x="18"  y="24" width="8" height="80" rx="4"/>
+    <rect x="36"  y="38" width="8" height="52" rx="4"/>
+    <rect x="54"  y="10" width="8" height="108" rx="4"/>
+    <rect x="72"  y="30" width="8" height="68" rx="4"/>
+    <rect x="90"  y="4"  width="8" height="120" rx="4"/>
+    <rect x="108" y="22" width="8" height="84" rx="4"/>
+    <rect x="126" y="42" width="8" height="44" rx="4"/>
+    <rect x="144" y="16" width="8" height="96" rx="4"/>
+    <rect x="162" y="34" width="8" height="60" rx="4"/>
+    <rect x="180" y="50" width="8" height="28" rx="4"/>
+    <rect x="198" y="28" width="8" height="72" rx="4"/>
+    <rect x="216" y="44" width="8" height="40" rx="4"/>
+    <rect x="234" y="54" width="8" height="20" rx="4"/>
+  </g>
+
+  <!-- Feature pills -->
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif" font-size="14" font-weight="600">
+    <g transform="translate(88, 240)">
+      <rect width="174" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+      <text x="87" y="24" text-anchor="middle" fill="#f1f2f7">R128 · 10 DSP · 8D</text>
+    </g>
+    <g transform="translate(274, 240)">
+      <rect width="144" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+      <text x="72" y="24" text-anchor="middle" fill="#f1f2f7">Voice Ducking</text>
+    </g>
+    <g transform="translate(430, 240)">
+      <rect width="166" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+      <text x="83" y="24" text-anchor="middle" fill="#f1f2f7">Dual-Track SFX</text>
+    </g>
+    <g transform="translate(608, 240)">
+      <rect width="166" height="38" rx="19" fill="#ffffff" fill-opacity="0.07" stroke="#ffffff" stroke-opacity="0.14"/>
+      <text x="83" y="24" text-anchor="middle" fill="#f1f2f7">WebRTC P2P</text>
+    </g>
+    <g transform="translate(786, 240)">
+      <rect width="162" height="38" rx="19" fill="#ed3049" fill-opacity="0.16" stroke="#ed3049" stroke-opacity="0.45"/>
+      <text x="81" y="24" text-anchor="middle" fill="#ff96a5">/admin Console</text>
+    </g>
+    <g transform="translate(960, 240)">
+      <rect width="152" height="38" rx="19" fill="#705cec" fill-opacity="0.18" stroke="#705cec" stroke-opacity="0.45"/>
+      <text x="76" y="24" text-anchor="middle" fill="#c7bfff">Tailscale Ready</text>
+    </g>
+  </g>
+
+  <!-- Subtle bottom tagline -->
+  <text x="88" y="318" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif" font-size="13.5" fill="#8b90a7">Docker Compose One-Step Launch  ·  Non-Root Hardened  ·  Caddy Auto-HTTPS  ·  GPL-3.0 License</text>
+</svg>

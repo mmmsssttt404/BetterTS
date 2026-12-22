@@ -1,0 +1,58 @@
+{
+  "serverHost": "127.0.0.1",
+  "serverPort": 9987,
+  "serverPassword": "",
+  "defaultChannel": "",
+  "defaultChannelPassword": "",
+  "nickname": "AI助手",
+  "baseUrl": "https://api.deepseek.com",
+  "chatCompletionsPath": "/v1/chat/completions",
+  "model": "deepseek-chat",
+  "thinking": "disabled",
+  "instructions": "你是一个简洁友善的 TeamSpeak 语音频道助手。",
+  "avatarPath": "",
+  "ttsEndpoint": "http://127.0.0.1:3320/speak",
+  "ttsToken": "CHANGE_ME_SPEAKBOT_TOKEN",
+  "maxQuestionLength": 500,
+  "maxQueueLength": 10,
+  "maxOutputTokens": 600,
+  "maxAnswerChars": 800,
+  "replyChunkChars": 300,
+  "cooldownMs": 3000,
+  "requestTimeoutMs": 60000,
+  "ttsRequestTimeoutMs": 15000,
+  "pet": {
+    "enabled": true,
+    "name": "AI助手",
+    "food": "零食",
+    "commandCooldownMs": 2000,
+    "avatarRefreshMs": 60000,
+    "databasePath": "/var/lib/ts3aibot/pet.json",
+    "timeZone": "Asia/Shanghai",
+    "tickIntervalMs": 300000,
+    "satiety": { "min": 0, "max": 100, "initial": 80, "decayPerTick": 1, "hungryThreshold": 30 },
+    "mood": { "min": 0, "max": 100, "initial": 80, "driftPerTick": 0, "hungryPenaltyPerTick": 2, "happyThreshold": 75, "angryThreshold": 30 },
+    "actions": {
+      "feed": { "cooldownMs": 60000, "satietyGain": 20, "moodGain": 5, "affectionGain": 5 },
+      "pet": { "cooldownMs": 30000, "moodGain": 10, "affectionGain": 3 },
+      "play": { "cooldownMs": 60000, "satietyCost": 10, "moodGain": 15, "affectionGain": 5 },
+      "checkin": { "moodGain": 10, "affectionGain": 10, "rewardIntervalDays": 7, "streakContinuationDays": 7, "streakIncrement": 1, "streakResetValue": 1 },
+      "conversation": { "cooldownMs": 10000, "affectionGain": 2 }
+    },
+    "sleep": { "startHour": 1, "endHour": 7 },
+    "bondLevels": [
+      { "minAffection": 0, "name": "初见" },
+      { "minAffection": 100, "name": "熟络" }
+    ],
+    "achievements": [
+      { "key": "first_feed", "name": "初次投喂", "metric": "feeds", "threshold": 1 }
+    ],
+    "avatarPaths": {
+      "normal": "",
+      "happy": "",
+      "hungry": "",
+      "angry": "",
+      "sleeping": ""
+    }
+  }
+}

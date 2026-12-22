@@ -1,0 +1,14 @@
+[
+  {
+    "id": "example_horn",
+    "name": "示例音效（请通过网页上传或放入本地 PCM）",
+    "emoji": "🔔",
+    "category": "builtin",
+    "hotkey": "1",
+    "volume": 100,
+    "durationMs": 1200,
+    "builtin": false,
+    "file": "example_horn.pcm",
+    "createdAt": 0
+  }
+]

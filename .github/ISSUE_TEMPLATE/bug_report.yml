@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a reproducible bug in BetterTS
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - musicbot (player / audio / DSP)
+        - Web UI / /admin console
+        - WebRTC screen sharing
+        - Soundboard / entrance TTS
+        - aibot
+        - speakbot
+        - Docker / install.sh / reverse proxy
+    validations:
+      required: true
+  - type: input
+    id: ts-version
+    attributes:
+      label: TeamSpeak Server Version
+      placeholder: "e.g. TS3 3.13.9 / TS6 6.0.0-beta"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs (remove tokens/passwords first!)
+      render: shell

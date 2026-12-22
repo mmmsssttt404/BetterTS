@@ -1,0 +1,168 @@
+# BetterTS Docker Compose
+# Profiles:
+#   default   = musicbot only (connect to existing TS server via TS_SERVER_HOST)
+#   ts6       = official TeamSpeak 6 Beta server
+#   ts3       = official TeamSpeak 3 server
+#   bots      = aibot + speakbot (internal Docker network, no public TTS port)
+#   proxy     = Caddy automatic HTTPS reverse proxy (SSE + WebSocket + X-Public-Proxy)
+#   tailscale = optional Tailscale sidecar node (for pure-Docker Tailnet deployment)
+#
+# Quick starts (recommended: ./install.sh):
+#   ./install.sh --ts6                 # Official TS6 + musicbot + /admin
+#   ./install.sh --ts6 --tailscale     # Official TS6 + musicbot bound to host Tailscale
+#   ./install.sh --ts6 --proxy         # Official TS6 + musicbot + Caddy auto-HTTPS
+#   ./install.sh --full                # Official TS6 + musicbot + aibot + speakbot
+
+services:
+  musicbot:
+    image: ${BETTERTS_MUSICBOT_IMAGE:-betterts-musicbot:local}
+    build:
+      context: ./musicbot
+    container_name: betterts-musicbot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MUSIC_UI_HOST: ${MUSIC_UI_HOST:-0.0.0.0}
+      MUSIC_UI_PORT: ${MUSIC_UI_PORT:-3311}
+      MUSIC_UI_ENABLE_PORT80: "0"
+      TS_SERVER_HOST: ${TS_SERVER_HOST:-127.0.0.1}
+      TS_SERVER_PORT: ${TS_SERVER_PORT:-9987}
+      TS_SERVER_PASSWORD: ${TS_SERVER_PASSWORD:-}
+      TS_DEFAULT_CHANNEL: ${TS_DEFAULT_CHANNEL:-}
+      BOT_NICKNAME: ${BOT_NICKNAME:-}
+    ports:
+      - "${MUSIC_UI_BIND_ADDR:-127.0.0.1}:${MUSIC_UI_PORT:-3311}:${MUSIC_UI_PORT:-3311}"
+    volumes:
+      - ./data/musicbot:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:'+(process.env.MUSIC_UI_PORT||3311)+'/api/auth').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  ts6server:
+    image: teamspeaksystems/teamspeak6-server:latest
+    container_name: betterts-ts6server
+    profiles: ["ts6"]
+    restart: unless-stopped
+    environment:
+      TS3SERVER_LICENSE: accept
+      LANG: C.UTF-8
+    ports:
+      - "${TS_BIND_ADDR:-0.0.0.0}:9987:9987/udp"
+      - "127.0.0.1:30033:30033/tcp"
+      - "127.0.0.1:10022:10022/tcp"
+      - "127.0.0.1:10080:10080/tcp"
+    volumes:
+      - ts6-data:/var/ts6server
+
+  ts3server:
+    image: teamspeak:latest
+    container_name: betterts-ts3server
+    profiles: ["ts3"]
+    restart: unless-stopped
+    environment:
+      TS3SERVER_LICENSE: accept
+      TS3SERVER_QUERY_PROTOCOLS: ssh,http
+      TS3SERVER_QUERY_IP: 127.0.0.1
+    ports:
+      - "${TS_BIND_ADDR:-0.0.0.0}:9987:9987/udp"
+      - "127.0.0.1:30033:30033/tcp"
+      - "127.0.0.1:10022:10022/tcp"
+      - "127.0.0.1:10080:10080/tcp"
+    volumes:
+      - ts3-data:/var/ts3server
+
+  aibot:
+    image: ${BETTERTS_AIBOT_IMAGE:-betterts-aibot:local}
+    build:
+      context: ./aibot
+    container_name: betterts-aibot
+    profiles: ["bots"]
+    restart: unless-stopped
+    environment:
+      TS3AIBOT_CONFIG: /etc/ts3aibot/config.json
+      TS3AIBOT_CREDENTIALS: /etc/ts3aibot/credentials.json
+      TS3AIBOT_DATA_DIR: /var/lib/ts3aibot
+      TS_SERVER_HOST: ${TS_SERVER_HOST:-127.0.0.1}
+      TS_SERVER_PORT: ${TS_SERVER_PORT:-9987}
+      TS_SERVER_PASSWORD: ${TS_SERVER_PASSWORD:-}
+      TS_DEFAULT_CHANNEL: ${TS_DEFAULT_CHANNEL:-}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      ALLOW_INTERNAL_TTS_ENDPOINT: "1"
+      SPEAKBOT_URL: ${SPEAKBOT_URL:-http://speakbot:3320}
+      SPEAKBOT_TOKEN: ${SPEAKBOT_TOKEN:-}
+    volumes:
+      - ./data/aibot/config.json:/etc/ts3aibot/config.json:ro
+      - ./data/aibot/credentials.json:/etc/ts3aibot/credentials.json:ro
+      - ./data/aibot/state:/var/lib/ts3aibot
+
+  speakbot:
+    image: ${BETTERTS_SPEAKBOT_IMAGE:-betterts-speakbot:local}
+    build:
+      context: ./speakbot
+    container_name: betterts-speakbot
+    profiles: ["bots"]
+    restart: unless-stopped
+    environment:
+      TS3SPEAKBOT_CONFIG: /etc/ts3speakbot/config.json
+      TS3SPEAKBOT_DATA_DIR: /var/lib/ts3speakbot
+      TS_SERVER_HOST: ${TS_SERVER_HOST:-127.0.0.1}
+      TS_SERVER_PORT: ${TS_SERVER_PORT:-9987}
+      TS_SERVER_PASSWORD: ${TS_SERVER_PASSWORD:-}
+      TS_DEFAULT_CHANNEL: ${TS_DEFAULT_CHANNEL:-}
+      SPEAKBOT_TOKEN: ${SPEAKBOT_TOKEN:-}
+      SPEAKBOT_ALLOW_INTERNAL_HOST: "1"
+      SPEAKBOT_API_HOST: "0.0.0.0"
+      LOCAL_TTS_ENDPOINT: ${LOCAL_TTS_ENDPOINT:-}
+    volumes:
+      - ./data/speakbot/config.json:/etc/ts3speakbot/config.json:ro
+      - ./data/speakbot/state:/var/lib/ts3speakbot
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: betterts-caddy
+    profiles: ["proxy"]
+    restart: unless-stopped
+    environment:
+      BETTERTS_DOMAIN: ${BETTERTS_DOMAIN:-:80}
+      MUSIC_UI_PORT: ${MUSIC_UI_PORT:-3311}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/reverse-proxy/Caddyfile.docker:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - musicbot
+
+  tailscale:
+    image: tailscale/tailscale:latest
+    container_name: betterts-tailscale
+    profiles: ["tailscale"]
+    restart: unless-stopped
+    hostname: ${TS_NODE_HOSTNAME:-betterts}
+    environment:
+      TS_AUTHKEY: ${TS_AUTHKEY:-}
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "false"
+      TS_ACCEPT_DNS: "true"
+      TS_EXTRA_ARGS: ${TS_EXTRA_ARGS:-}
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+
+volumes:
+  ts6-data:
+  ts3-data:
+  caddy-data:
+  caddy-config:
+  tailscale-state:

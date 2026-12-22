@@ -1,0 +1,27 @@
+[Unit]
+Description=TeamSpeak DeepSeek Text Bot
+Wants=network-online.target
+After=network-online.target ts3server.service
+
+[Service]
+Type=simple
+User=ts3aibot
+Group=ts3aibot
+WorkingDirectory=/opt/ts3aibot
+ExecStart=/usr/bin/node /opt/ts3aibot/index.js
+Environment=TS3AIBOT_CONFIG=/etc/ts3aibot/config.json
+Environment=TS3AIBOT_CREDENTIALS=/etc/ts3aibot/credentials.json
+Environment=TS3AIBOT_DATA_DIR=/var/lib/ts3aibot
+StateDirectory=ts3aibot
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

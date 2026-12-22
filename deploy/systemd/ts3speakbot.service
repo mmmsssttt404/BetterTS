@@ -1,0 +1,26 @@
+[Unit]
+Description=TeamSpeak Text-to-Speech Bot
+Wants=network-online.target
+After=network-online.target ts3server.service
+
+[Service]
+Type=simple
+User=ts3speakbot
+Group=ts3speakbot
+WorkingDirectory=/opt/ts3speakbot
+ExecStart=/usr/bin/node /opt/ts3speakbot/index.js
+Environment=TS3SPEAKBOT_CONFIG=/etc/ts3speakbot/config.json
+Environment=TS3SPEAKBOT_DATA_DIR=/var/lib/ts3speakbot
+StateDirectory=ts3speakbot
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target

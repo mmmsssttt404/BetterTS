@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ed3049">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BetterTS">
+  <title>BetterTS · TeamSpeak 音乐盒</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <script>
+    try {
+      if (localStorage.getItem('ts_music_theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/ui/app.css">
+  <script type="module" src="/ui/main.js"></script>
+</head>
+<body>
+  <div id="gate" hidden>
+    <form id="login" class="stack">
+      <img src="/icon-192.png" width="64" alt="">
+      <h1>BetterTS</h1>
+      <p>输入频道口令，登录后保留 30 天。</p>
+      <input id="pass" type="password" placeholder="房间口令" autocomplete="current-password" required>
+      <input id="login-name" placeholder="点歌昵称（选填）" maxlength="20" autocomplete="nickname">
+      <button class="primary">进入点歌台</button>
+      <small id="login-error" role="alert"></small>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <button id="shade" hidden aria-label="关闭导航"></button>
+    <aside id="sidebar">
+      <button class="brand" data-page="home"><img src="/icon-192.png" width="36" alt=""><b id="bot-title">点歌台</b><i id="connection"></i></button>
+      <nav aria-label="频道导航">
+        <button data-page="home" data-icon="home" class="active">首页推荐</button>
+        <button data-page="search" data-icon="search">搜歌发现</button>
+        <button data-page="radio" data-icon="radio">调频 FM <small id="live" hidden>LIVE</small></button>
+        <button data-page="queue" data-icon="queue">播放队列 <small id="queue-count"></small></button>
+        <button data-page="history" data-icon="clock">播放历史 <small id="history-count"></small></button>
+        <button id="show-lyrics" data-icon="disc">歌词封面</button>
+        <button id="import" data-icon="import">导入歌单</button>
+      </nav>
+      <div class="side-label">频道互动</div>
+      <nav aria-label="频道互动">
+        <button data-page="sfx" data-icon="sfx">音效台</button>
+        <button data-page="tts" data-icon="mic">语音朗读</button>
+        <button data-page="screen" data-icon="screen">屏幕共享</button>
+        <button data-page="stats" data-icon="chart">频道周报</button>
+        <button data-page="admin" data-icon="settings">管理后台</button>
+      </nav>
+      <div class="between side-label">频道收藏歌单<button class="icon" data-icon="plus" id="side-save" title="保存当前歌曲与队列"></button></div>
+      <nav id="favorites" aria-label="频道收藏歌单"></nav>
+      <div class="side-bottom">
+        <button data-icon="download" id="install">安装桌面版</button>
+        <button id="theme" data-icon="moon">深色模式</button>
+        <button id="logout" hidden>退出登录</button>
+      </div>
+    </aside>
+    <header>
+      <button class="icon" id="menu" data-icon="menu" aria-label="打开导航"></button>
+      <form id="search-form" role="search">
+        <span data-icon="search"></span>
+        <input id="q" type="search" autocomplete="off" placeholder="搜歌手、歌曲或粘贴链接 / BV 号" aria-label="搜索音乐">
+        <button>搜索</button>
+        <div id="recent" class="pop" hidden></div>
+      </form>
+      <button id="warning" class="amber" hidden>⚠ 单声道语音频道</button>
+      <span id="server-gen" class="chip-meta" hidden></span>
+      <span id="role-badge" class="chip-meta" hidden></span>
+      <button id="channel" data-icon="pin" title="频道"><span id="channel-name">频道</span></button>
+      <button id="identity" data-icon="person" title="修改点歌昵称"><span id="nickname">设昵称</span></button>
+    </header>
+    <main id="content">
+      <section id="home">
+        <div id="home-hero"></div>
+        <div id="discovery"><p class="empty">正在加载推荐…</p></div>
+        <div id="quick-radio"></div>
+      </section>
+      <section id="discover-pl" hidden>
+        <button data-page="home">‹ 返回首页推荐</button>
+        <div id="editorial"></div>
+      </section>
+      <section id="search" hidden>
+        <h1>搜歌发现</h1>
+        <div id="sources" class="tabs"></div>
+        <div id="direct"></div>
+        <div id="results"><p class="empty">在顶部输入关键词、BV 号或歌曲链接，双击曲目立即播放。</p></div>
+      </section>
+      <section id="radio" hidden>
+        <h1>调频 FM</h1>
+        <div id="on-air" class="between" hidden>
+          <div><b id="station"></b><p id="broadcast"></p></div>
+          <div class="tools">
+            <button id="zap-prev">上一台</button><button id="zap-next">下一台</button>
+            <button id="radio-fav">收藏本台</button><button id="stop" class="primary">停台</button>
+          </div>
+        </div>
+        <div id="categories" class="tabs"></div>
+        <div id="global" hidden>
+          <form id="station-search" class="tools"><input id="station-q" required placeholder="电台名或地区"><button class="primary">全球搜台</button></form>
+          <div id="chips" class="tools"></div>
+        </div>
+        <form id="custom" class="tools" hidden>
+          <input id="station-name" placeholder="电台名称（选填）">
+          <input id="stream" type="url" required pattern="https?://.+" placeholder="直播流地址 .m3u8 / .mp3 / .aac / .pls">
+          <button class="primary">立即收听</button><button value="save">收藏电台</button>
+        </form>
+        <div id="stations"></div>
+      </section>
+      <section id="queue" hidden>
+        <div class="between"><h1>播放队列 <small id="queue-status"></small></h1><input type="search" id="queue-filter" placeholder="筛选歌曲、歌手或点歌人"></div>
+        <div class="tools">
+          <button id="fair">⚖ 公平轮排</button><button id="auto">♾ 相似续播</button>
+          <button id="shuffle" data-icon="shuffle">打乱</button><button id="queue-import">导入歌单</button>
+          <button id="save">存为歌单</button><button id="clear">清空队列</button>
+        </div>
+        <div id="queued"></div>
+      </section>
+      <section id="history" hidden>
+        <div class="between">
+          <h1>播放历史 <small id="history-status"></small></h1>
+          <div class="tools"><input type="search" id="history-filter" placeholder="筛选歌曲或电台"><button id="clear-history">清空历史</button></div>
+        </div>
+        <div id="played"></div>
+      </section>
+      <section id="fav-detail" hidden></section>
+      <section id="sfx" hidden></section>
+      <section id="tts" hidden></section>
+      <section id="screen" hidden></section>
+      <section id="stats" hidden></section>
+      <section id="admin" hidden></section>
+    </main>
+    <div id="screen-stage" hidden aria-label="屏幕共享画面"></div>
+    <section id="lyrics" hidden aria-label="同步歌词">
+      <div id="ambient"></div>
+      <button id="collapse" class="icon" data-icon="down" title="收起歌词"></button>
+      <div class="album">
+        <button id="vinyl" title="切换唱片 / 封面"></button>
+        <div><h1 id="song"></h1><p id="credits"></p><small id="play-state"></small></div>
+      </div>
+      <div class="verse">
+        <div id="lines" tabindex="0"></div>
+        <div class="tools">
+          <small id="provenance"></small>
+          <button id="translate" title="双语"></button><button id="romaji" title="罗马音">音</button>
+          <button id="choose-lyrics">换歌词</button>
+          <button id="lyrics-origin" hidden>↗ 原视频</button>
+          <div class="group" id="timing">
+            <button id="earlier">−0.5s</button><button id="offset" title="重置歌词偏移">0.0s</button><button id="later">+0.5s</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="now">
+        <button id="art" title="展开歌词"></button>
+        <div class="info">
+          <div class="title-row"><button id="title">暂无播放</button><span id="eq-bars" class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div id="artist">选一首歌开始播放</div>
+          <div class="group"><button id="quality" title="音质策略">音质</button><button id="switch" hidden>换音源</button><button id="origin" hidden>↗ 原视频</button></div>
+        </div>
+        <button class="icon" id="like" data-icon="heart" title="收藏"></button>
+      </div>
+      <div class="transport">
+        <div class="group">
+          <button class="icon" id="loop" data-icon="loop" title="顺序播放"></button>
+          <button class="icon" id="previous" data-icon="previous" title="上一首"></button>
+          <button class="primary" id="play" data-icon="play" title="播放"></button>
+          <button class="icon" id="next" data-icon="next" title="下一首"></button>
+          <button class="icon" id="infinity" data-icon="infinity" title="相似续播"></button>
+        </div>
+        <div class="timeline">
+          <time id="position">0:00</time>
+          <div id="scrub" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0"><div id="fill"></div></div>
+          <time id="duration">0:00</time>
+        </div>
+      </div>
+      <div class="extras group">
+        <div id="volume-box"><label id="volume-label" data-icon="volume"><input id="volume" type="range" min="0" max="100" aria-label="音量"><output id="vol"></output></label></div>
+        <button class="icon" id="fx" data-icon="fx" title="音效与音量"></button>
+        <button class="icon" id="expand" title="歌词">词</button>
+        <button class="icon" data-page="queue" data-icon="queue" title="播放队列"></button>
+      </div>
+      <div class="pop stack" id="quality-panel" hidden>
+        <b id="resolved"></b><div><strong id="effective"></strong><p id="reason"></p></div>
+        <small id="bandwidth"></small><div id="levels"></div>
+      </div>
+      <div class="pop stack" id="fx-panel" hidden>
+        <div id="mobile-volume"></div>
+        <div class="between">播放倍速<div class="group"><button id="slower">−</button><output id="speed"></output><button id="faster">+</button><button id="reset-speed">1×</button></div></div>
+        <div class="between">升降半音<div class="group"><button id="lower">−</button><output id="pitch"></output><button id="higher">+</button><button id="follow">跟随</button></div></div>
+        <div class="between">响度模式<div class="group" id="loudness-modes"><button data-mode="off">关</button><button data-mode="dynaudnorm">动态</button><button data-mode="r128">R128</button></div></div>
+        <div class="between">实时音效<select id="dsp-preset" aria-label="DSP 音效预设"></select></div>
+        <div class="between"><span>人声闪避 <small id="duck-live" class="duck-live" hidden>闪避中</small></span><button id="duck-toggle">开</button></div>
+        <div class="between"><small>闪避音量</small><div class="group"><input id="duck-level" type="range" min="15" max="80" step="5" aria-label="闪避音量比例"><output id="duck-level-out">35%</output></div></div>
+        <div class="between">无人暂停<select id="idle-pause" aria-label="无人自动暂停"><option value="0">关闭</option><option value="5">5 分钟</option><option value="10">10 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option></select></div>
+        <small id="fx-admin-hint" class="fx-admin-hint" hidden>部分高级调音项需管理员口令</small>
+      </div>
+    </footer>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="between"><h2 id="modal-title"></h2><button id="close" class="icon" data-icon="close" aria-label="关闭"></button></div>
+    <div id="modal-body" class="stack"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

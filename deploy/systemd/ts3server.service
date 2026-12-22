@@ -1,0 +1,26 @@
+[Unit]
+Description=TeamSpeak 3 Official Server (hardened non-root)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ts3server
+Group=ts3server
+WorkingDirectory=/opt/ts3server
+Environment=TS3SERVER_LICENSE=accept
+Environment=LD_LIBRARY_PATH=/opt/ts3server
+ExecStart=/opt/ts3server/ts3server query_ip=127.0.0.1 query_ssh_ip=127.0.0.1 query_http_ip=127.0.0.1 query_protocols=ssh,http filetransfer_ip=127.0.0.1,<TAILSCALE_IP>
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ts3server
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

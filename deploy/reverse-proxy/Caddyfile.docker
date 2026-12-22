@@ -1,0 +1,20 @@
+# BetterTS Caddy Docker profile (reads BETTERTS_DOMAIN and MUSIC_UI_PORT from .env).
+# Set BETTERTS_DOMAIN=music.example.com in .env for automatic HTTPS certificates.
+
+{$BETTERTS_DOMAIN::80} {
+    encode gzip zstd
+
+    @sse path /events
+    reverse_proxy @sse musicbot:{$MUSIC_UI_PORT:3311} {
+        flush_interval -1
+        header_up X-Public-Proxy "1"
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+    }
+
+    reverse_proxy musicbot:{$MUSIC_UI_PORT:3311} {
+        header_up X-Public-Proxy "1"
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+    }
+}

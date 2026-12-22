@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  syntax-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Node runtime
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          node -v
+          npm -v
+
+      - name: JS syntax check & module line-count gate (<= 1000 lines)
+        run: |
+          set -e
+          export PATH="$HOME/.local/bin:$PATH"
+          COUNT=0
+          OVER=0
+          for f in $(find musicbot/dist musicbot/test aibot speakbot -name "*.js" | sort); do
+            node --check "$f"
+            COUNT=$((COUNT + 1))
+            LINES=$(wc -l < "$f")
+            if [ "$LINES" -gt 1000 ]; then
+              echo "FILE TOO LARGE ($LINES > 1000): $f"
+              OVER=1
+            fi
+          done
+          echo "Syntax OK: $COUNT JS files"
+          test "$OVER" -eq 0
+
+      - name: Run musicbot unit tests
+        working-directory: musicbot
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          node --test test/*.test.js
+
+      - name: Run speakbot dependency-free unit tests
+        working-directory: speakbot
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          node --test model-state.test.js
+
+      - name: Validate Docker Compose syntax
+        run: |
+          if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
+            cp .env.example .env
+            docker compose config -q
+            docker compose --profile ts6 --profile bots config -q
+            docker compose --profile ts3 --profile bots config -q
+            rm -f .env
+            echo "docker compose config OK"
+          else
+            python3 -c '
+          import yaml
+          data = yaml.safe_load(open("docker-compose.yml", "r", encoding="utf-8"))
+          assert isinstance(data, dict) and "services" in data, "missing services"
+          for req in ("musicbot", "ts6server", "ts3server", "aibot", "speakbot"):
+              assert req in data["services"], "missing service: " + req
+          print("YAML validation OK (docker absent on runner): services =", sorted(data["services"].keys()))
+          '
+          fi

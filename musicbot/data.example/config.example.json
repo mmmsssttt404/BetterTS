@@ -1,0 +1,12 @@
+{
+  "serverHost": "127.0.0.1",
+  "serverPort": 9987,
+  "nickname": "点歌台",
+  "serverPassword": "",
+  "defaultChannel": "",
+  "apiPort": 3310,
+  "apiToken": "CHANGE_ME_STRONG_RANDOM_TOKEN",
+  "speed": 1,
+  "pitchSemitones": 0,
+  "pitchFollowsSpeed": false
+}

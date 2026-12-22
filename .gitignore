@@ -1,0 +1,55 @@
+# Secrets & credentials
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+*cookie*.txt
+*cookies*.txt
+credentials.json
+fish-api-key
+identity.txt
+yinyun.json
+*.pem
+*.key
+licensekey.dat
+
+# Runtime data & state
+musicbot/data/
+!musicbot/data.example/
+**/data/
+!**/data.example/
+*.sqlitedb*
+*.log
+*.tmp
+*.bak*
+*.release.sha256
+backups/
+cache/
+lyrics-cache/
+logs/
+tmp/
+
+# Audio binaries, voice greetings & ML model weights
+*.pcm
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.opus
+*.m4a
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+entrances_tts/
+models/
+
+# Dependencies & virtualenvs
+node_modules/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

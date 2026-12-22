@@ -1,0 +1,15 @@
+[Unit]
+Description=TeamSpeak 6 Official Server Beta (via Docker)
+Requires=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/betterts
+ExecStart=/usr/bin/docker compose --profile ts6 up -d ts6server
+ExecStop=/usr/bin/docker compose --profile ts6 stop ts6server
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target

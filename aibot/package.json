@@ -1,0 +1,16 @@
+{
+  "name": "ts3-ai-bot",
+  "version": "1.0.0",
+  "description": "Independent TeamSpeak DeepSeek text bot",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "check": "for f in *.js; do node --check \"$f\" || exit 1; done",
+    "test": "node -e \"console.log('No aibot unit tests present in repo yet')\""
+  },
+  "license": "GPL-3.0-only",
+  "dependencies": {
+    "@honeybbq/teamspeak-client": "0.2.2"
+  }
+}

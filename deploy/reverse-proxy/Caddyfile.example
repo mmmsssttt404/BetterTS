@@ -1,0 +1,22 @@
+# BetterTS Caddy reverse-proxy example (automatic HTTPS, SSE, WebSocket /ws/rtc, public-proxy auth gate)
+# Replace music.example.com with your domain pointed at this server.
+
+music.example.com {
+    encode gzip zstd
+
+    # SSE real-time state stream (disable response buffering)
+    @sse path /events
+    reverse_proxy @sse 127.0.0.1:3311 {
+        flush_interval -1
+        header_up X-Public-Proxy "1"
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+    }
+
+    # All UI, /admin, REST API, and /ws/rtc WebRTC signaling
+    reverse_proxy 127.0.0.1:3311 {
+        header_up X-Public-Proxy "1"
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Forwarded-Host {host}
+    }
+}

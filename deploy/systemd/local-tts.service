@@ -1,0 +1,37 @@
+[Unit]
+Description=Local GPT-SoVITS TTS API
+Wants=network-online.target
+After=network-online.target
+Before=ts3speakbot.service
+
+[Service]
+Type=simple
+User=localtts
+Group=localtts
+WorkingDirectory=/opt/local-tts/GPT-SoVITS
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/var/cache/local-tts
+Environment=HF_HOME=/var/cache/local-tts/huggingface
+Environment=NLTK_DATA=/var/cache/local-tts/nltk_data
+ExecStart=/opt/local-tts/env/bin/python /opt/local-tts/GPT-SoVITS/api.py -a 127.0.0.1 -p 9880 -d cpu -fp -s /opt/local-tts/models/model.pth -g /opt/local-tts/models/model.ckpt -dr /opt/local-tts/models/refer.wav -dt "参考音频对应的示例文本" -dl all_zh
+CacheDirectory=local-tts
+CacheDirectoryMode=0750
+UMask=0027
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=300
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

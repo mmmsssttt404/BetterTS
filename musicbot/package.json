@@ -1,0 +1,24 @@
+{
+  "name": "betterts-musicbot",
+  "version": "1.0.0",
+  "description": "BetterTS TeamSpeak 3/6 multi-source music bot, Web UI, dual-track soundboard & WebRTC screen-share signaling",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "start": "node dist/index.js",
+    "check": "for f in dist/*.js dist/ui/*.js; do node --check \"$f\" || exit 1; done",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "GPL-3.0-only",
+  "dependencies": {
+    "axios": "1.18.1",
+    "music-metadata": "7.14.0",
+    "@discordjs/opus": "^0.10.0",
+    "@honeybbq/teamspeak-client": "^0.2.2",
+    "ffmpeg-static": "^5.3.0",
+    "NeteaseCloudMusicApi": "~4.32.0"
+  }
+}
